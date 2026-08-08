@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>SKIN ARENA — Кейсы, Апгрейд</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #0b0b0b;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #151515; }
+        ::-webkit-scrollbar-thumb { background: #ffd700; border-radius: 4px; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+        header {
+            padding: 12px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            background: #0b0b0b; position: sticky; top: 0; z-index: 100;
+        }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo {
+            font-size: 24px; font-weight: 900;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .logo span { -webkit-text-fill-color: #888; }
+        nav { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        nav a {
+            color: #aaa; text-decoration: none; font-size: 14px; padding: 6px 14px;
+            border-radius: 6px; cursor: pointer; transition: 0.2s;
+        }
+        nav a:hover { color: #ffd700; background: rgba(255, 215, 0, 0.05); }
+        nav a.active { color: #ffd700; background: rgba(255, 215, 0, 0.08); }
+
+        .balance-display {
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 15px;
+            margin-right: 6px;
+            padding: 6px 12px;
+            background: rgba(255, 215, 0, 0.08);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            white-space: nowrap;
+        }
+
+        .auth-btn { color: #aaa; text-decoration: none; font-size: 14px; padding: 6px 14px; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+        .auth-btn:hover { color: #ffd700; background: rgba(255, 215, 0, 0.05); }
+
+        .user-avatar {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #0b0b0b; font-weight: 700; font-size: 16px;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; transition: 0.2s; margin-left: 4px;
+        }
+        .user-avatar:hover { transform: scale(1.05); }
+
+        .page { display: none; padding: 20px 0 40px; animation: fadePage 0.3s ease; }
+        .page.active { display: block; }
+        @keyframes fadePage { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ===== САЙДБАР (ФЕЙК-ЛЕНТА LIVE DROP) СЛЕВА (КРУПНЫЙ) ===== */
+        .main-layout {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .main-content {
+            flex: 1;
+            min-width: 0;
+        }
+        .live-sidebar {
+            width: 330px;
+            flex-shrink: 0;
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 15px 12px;
+            max-height: 75vh;
+            overflow: hidden;
+            position: sticky;
+            top: 80px;
+        }
+        .live-sidebar-title {
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 10px;
+        }
+        .live-sidebar-title span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .live-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            animation: scrollLive 45s linear infinite;
+        }
+        @keyframes scrollLive {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        .live-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #0a0a0a;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border-left: 4px solid #555;
+            font-size: 14px;
+        }
+        .live-item img {
+            width: 64px;
+            height: 40px;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+        .live-item .l-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .live-item .l-name {
+            color: #ddd;
+            font-weight: 600;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .live-item .l-price {
+            font-weight: 700;
+            color: #ffd700;
+            font-size: 14px;
+        }
+        .live-item .l-user {
+            color: #777;
+            font-size: 12px;
+        }
+
+        .live-common { border-left-color: #8f98a0; }
+        .live-rare { border-left-color: #4b69ff; }
+        .live-mythical { border-left-color: #8847ff; }
+        .live-legendary { border-left-color: #eb4b4b; }
+        .live-gold { border-left-color: #ffd700; }
+
+        /* ===== СТРАНИЦА КЕЙСОВ ===== */
+        .cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; }
+        .case-card {
+            background: #141414; border-radius: 14px; padding: 25px 15px;
+            text-align: center; border: 1px solid #222; cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+        .case-card:hover { transform: translateY(-4px); border-color: #ffd70066; }
+        .case-card .case-img { width: 100%; max-height: 160px; object-fit: contain; margin-bottom: 6px; border-radius: 12px; }
+        .case-card h3 { font-size: 18px; font-weight: 600; }
+        .case-card .price { color: #ffd700; font-weight: 700; font-size: 16px; }
+
+        /* ===== СТРАНИЦА ОТКРЫТИЯ КЕЙСА ===== */
+        .open-case-layout { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 700px; margin: 0 auto; }
+        .open-case-layout .open-header { display: flex; justify-content: space-between; align-items: center; width: 100%; border-bottom: 1px solid #222; padding-bottom: 15px; margin-bottom: 15px; }
+        .open-case-layout .open-header h2 { font-size: 26px; color: #ffd700; font-weight: 600; letter-spacing: 1px; }
+        .back-from-open { background: #1a1a1a; border: 1px solid #333; color: #aaa; padding: 8px 18px; border-radius: 4px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; }
+        .back-from-open:hover { background: #222; border-color: #555; }
+
+        .open-page-img { max-width: 240px; width: 100%; border-radius: 8px; filter: drop-shadow(0 0 30px rgba(255,215,0,0.15)); margin: 10px 0; display: block; }
+        
+        .slot-container {
+            position: relative; overflow: hidden; background: #111; border: 1px solid #333; border-radius: 6px; height: 96px; width: 100%; margin: 15px 0;
+        }
+        .slot-track {
+            display: flex; gap: 4px; padding: 4px 20px; transition: transform 0.1s cubic-bezier(0.1, 0.7, 0.1, 1);
+            will-change: transform; height: 100%; align-items: center;
+        }
+
+        .slot-item {
+            flex: 0 0 110px; height: 85px; border: 1px solid #2a2a2a; border-radius: 4px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+            position: relative;
+            background: #0f0f0f;
+        }
+        .slot-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 4px;
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .slot-item .slot-content {
+            position: relative;
+            z-index: 1;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .slot-item img { width: 72px; height: 45px; object-fit: contain; display: block; }
+        .slot-item .s-name { font-size: 10px; color: #888; text-align: center; margin-top: 2px; max-width: 90px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .slot-item .s-quality { font-size: 8px; text-transform: uppercase; margin-top: 1px; }
+
+        .slot-pointer {
+            position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 2px; background: #ffd700; box-shadow: 0 0 25px #ffd70044; z-index: 5; pointer-events: none;
+        }
+
+        .slot-item.rarity-common::before { background: radial-gradient(circle at center, #8f98a0 0%, #111 80%); }
+        .slot-item.rarity-common .s-quality { color: #8f98a0; }
+        .slot-item.rarity-rare::before { background: radial-gradient(circle at center, #4b69ff 0%, #111 80%); }
+        .slot-item.rarity-rare .s-quality { color: #4b69ff; }
+        .slot-item.rarity-mythical::before { background: radial-gradient(circle at center, #8847ff 0%, #111 80%); }
+        .slot-item.rarity-mythical .s-quality { color: #8847ff; }
+        .slot-item.rarity-legendary::before { background: radial-gradient(circle at center, #eb4b4b 0%, #111 80%); }
+        .slot-item.rarity-legendary .s-quality { color: #eb4b4b; }
+        .slot-item.rarity-gold::before { background: radial-gradient(circle at center, #ffd700 0%, #111 80%); }
+        .slot-item.rarity-gold .s-quality { color: #ffd700; }
+
+        .slot-item.blur-left { filter: blur(0.8px); opacity: 0.7; }
+        .slot-item.blur-right { filter: blur(0.8px); opacity: 0.7; }
+        .slot-item.focused { transform: scale(1.2); z-index: 3; border-color: #ffd70044; }
+
+        .action-buttons { display: flex; justify-content: center; width: 100%; max-width: 500px; margin-top: 20px; }
+        .btn-action {
+            width: 100%; padding: 12px; border-radius: 4px; font-weight: 700; font-size: 15px;
+            cursor: pointer; transition: transform 0.2s, opacity 0.2s;
+            background: #2a2a2a; border: 1px solid #555; color: #eee; letter-spacing: 1px;
+        }
+        .btn-action:hover { transform: scale(1.02); }
+        .btn-action:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        .result-area { display: none; background: #0f0f0f; border: 1px solid #222; border-radius: 4px; padding: 15px; width: 100%; max-width: 500px; margin: 15px auto; text-align: center; }
+        .result-area.show { display: block; }
+        .result-area .r-sub { font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px; }
+        .result-area .r-name { font-size: 20px; font-weight: 700; color: #fff; }
+        .result-area .r-price { font-size: 16px; color: #aaa; }
+        .result-buttons { display: flex; gap: 12px; margin-top: 12px; justify-content: center; }
+        .result-buttons button { padding: 8px 30px; border-radius: 4px; border: none; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .result-buttons button:hover { transform: scale(1.05); }
+        .btn-sell { background: #4ade80; color: #000; }
+        .btn-keep { background: #333; color: #eee; }
+
+        /* ===== КАРТОЧКИ ДРОПА ===== */
+        .drop-list-title { color: #666; font-size: 13px; letter-spacing: 1px; margin-top: 20px; width: 100%; }
+        .drop-list-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+            width: 100%;
+            margin-top: 8px;
+            max-height: 350px;
+            overflow-y: auto;
+            padding-bottom: 15px;
+        }
+        .drop-item-card {
+            display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+            padding: 15px 10px 12px 10px; border-radius: 10px; border: none;
+            background: transparent; position: relative; transition: transform 0.2s; text-align: center;
+        }
+        .drop-item-card:hover { transform: translateY(-3px); }
+        .drop-item-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 10px; opacity: 0.25; pointer-events: none; transition: opacity 0.3s; z-index: 0;
+        }
+        .drop-item-card:hover::before { opacity: 0.45; }
+
+        .drop-item-card .card-img-wrap { width: 100%; height: 60px; display: flex; justify-content: center; align-items: center; z-index: 1; margin-bottom: 6px; }
+        .drop-item-card .card-img-wrap img { max-width: 90%; max-height: 100%; object-fit: contain; }
+        .drop-item-card .card-name { font-size: 12px; font-weight: 600; color: #eee; z-index: 1; line-height: 1.2; margin-bottom: 2px; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .drop-item-card .card-price { font-size: 13px; font-weight: 700; color: #ffd700; z-index: 1; }
+        .drop-item-card .card-rarity { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; z-index: 1; }
+
+        .rarity-common::before { background: radial-gradient(circle at center, #8f98a0 0%, #0b0b0b 85%); }
+        .rarity-common .card-rarity { color: #8f98a0; }
+        .rarity-rare::before { background: radial-gradient(circle at center, #4b69ff 0%, #0b0b0b 85%); }
+        .rarity-rare .card-rarity { color: #4b69ff; }
+        .rarity-mythical::before { background: radial-gradient(circle at center, #8847ff 0%, #0b0b0b 85%); }
+        .rarity-mythical .card-rarity { color: #8847ff; }
+        .rarity-legendary::before { background: radial-gradient(circle at center, #eb4b4b 0%, #0b0b0b 85%); }
+        .rarity-legendary .card-rarity { color: #eb4b4b; }
+        .rarity-gold::before { background: radial-gradient(circle at center, #ffd700 0%, #0b0b0b 85%); }
+        .rarity-gold .card-rarity { color: #ffd700; }
+
+        /* ===== СТРАНИЦА АПГРЕЙДА (С КОЛЕСОМ В ЖИДКОСТЬЮ) ===== */
+        .upgrade-wrapper { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+        .upgrade-panel { background: #141414; border-radius: 14px; padding: 20px; border: 1px solid #222; }
+        .upgrade-panel h3 { font-size: 18px; color: #ffd700; margin-bottom: 15px; text-align: center; }
+        .upgrade-panel .sub { color: #888; font-size: 13px; text-align: center; margin-bottom: 12px; }
+
+        .upgrade-inventory {
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-height: 300px; overflow-y: auto; padding: 4px 2px;
+        }
+        .upgrade-inventory .inv-item {
+            background: #1a1a1a; border-radius: 10px; padding: 8px 10px; text-align: center;
+            border: 2px solid transparent; cursor: pointer; transition: all 0.2s; width: 110px; flex-shrink: 0;
+        }
+        .upgrade-inventory .inv-item:hover { border-color: #ffd70044; }
+        .upgrade-inventory .inv-item.selected { border-color: #ffd700; background: rgba(255, 215, 0, 0.06); }
+        .upgrade-inventory .inv-item img { width: 80px; height: 45px; object-fit: contain; }
+        .upgrade-inventory .inv-item .inv-name { font-size: 11px; font-weight: 500; margin-top: 2px; }
+        .upgrade-inventory .inv-item .inv-quality { font-size: 10px; }
+
+        .wheel-area { display: flex; flex-direction: column; align-items: center; margin: 10px 0 8px; }
+        .wheel-container { position: relative; width: 200px; height: 200px; margin: 0 auto; }
+        #upgradeWheelCanvas { width: 200px; height: 200px; border-radius: 50%; display: block; background: #0f0f0f; border: 3px solid #ffd700; box-shadow: 0 0 30px rgba(255,215,0,0.1); }
+        
+        /* Стрелка поверх колеса */
+        .wheel-arrow-up {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 40px; height: 40px; pointer-events: none; z-index: 10;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .wheel-arrow-up svg { width: 100%; height: 100%; filter: drop-shadow(0 0 12px #ffd700); }
+
+        .multipliers { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 10px 0 8px; }
+        .multiplier-btn {
+            background: #1a1a1a; border: 1.5px solid #333; color: #aaa; padding: 6px 14px; border-radius: 20px;
+            font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+        }
+        .multiplier-btn:hover { border-color: #ffd70066; }
+        .multiplier-btn.active { border-color: #ffd700; color: #ffd700; background: rgba(255, 215, 0, 0.06); }
+
+        .btn-upgrade-action {
+            width: 100%; padding: 12px; background: #ffd700; border: none; border-radius: 8px;
+            font-weight: 700; font-size: 16px; color: #0b0b0b; cursor: pointer; transition: 0.2s;
+        }
+        .btn-upgrade-action:hover:not(:disabled) { transform: scale(1.02); }
+        .btn-upgrade-action:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        .upgrade-result-box {
+            margin-top: 12px; padding: 10px; border-radius: 8px; background: #0a0a0a; border: 1px solid #222;
+            text-align: center; min-height: 44px; font-weight: 600; font-size: 14px; transition: 0.3s;
+        }
+        .upgrade-result-box.win { border-color: #4ade8066; background: rgba(74, 222, 128, 0.04); }
+        .upgrade-result-box.lose { border-color: #f8717166; background: rgba(248, 113, 113, 0.04); }
+        .upgrade-result-box .highlight { color: #ffd700; font-weight: 700; }
+
+        .upgrade-filter { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 12px 0; }
+        .upgrade-filter .filter-btn {
+            background: #1a1a1a; border: 1px solid #333; color: #aaa; padding: 4px 14px; border-radius: 20px;
+            font-size: 12px; cursor: pointer; transition: 0.2s;
+        }
+        .upgrade-filter .filter-btn:hover { border-color: #ffd70066; color: #fff; }
+        .upgrade-filter .filter-btn.active { border-color: #ffd700; color: #ffd700; background: rgba(255, 215, 0, 0.06); }
+
+        .upgrade-targets {
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-height: 300px; overflow-y: auto; padding: 4px 2px;
+        }
+        .upgrade-targets .target-item {
+            background: #1a1a1a; border-radius: 10px; padding: 6px 10px; text-align: center;
+            border: 2px solid transparent; cursor: pointer; transition: 0.2s; width: 100px; flex-shrink: 0;
+        }
+        .upgrade-targets .target-item:hover { border-color: #ffd70044; }
+        .upgrade-targets .target-item.selected { border-color: #ffd700; background: rgba(255, 215, 0, 0.06); }
+        .upgrade-targets .target-item img { width: 70px; height: 40px; object-fit: contain; }
+        .upgrade-targets .target-item .target-name { font-size: 10px; font-weight: 500; margin-top: 2px; }
+
+        @media (max-width: 900px) {
+            .upgrade-wrapper { grid-template-columns: 1fr; }
+        }
+
+        /* ===== СТРАНИЦА ИНВЕНТАРЯ ===== */
+        .inventory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; }
+        .inv-card { background: #141414; border-radius: 10px; padding: 15px; text-align: center; border: 1px solid #222; }
+        .inv-card img { width: 100%; max-height: 80px; object-fit: contain; margin-bottom: 6px; }
+        .inv-card .i-name { font-size: 14px; font-weight: 500; }
+        .inv-card .i-price { color: #ffd700; font-size: 13px; }
+
+        .register-wrapper { display: flex; justify-content: center; align-items: flex-start; padding-top: 30px; }
+        .register-box {
+            background: #141414; padding: 40px 30px; border-radius: 16px; border: 1px solid #333;
+            max-width: 400px; width: 100%; text-align: center;
+        }
+        .register-box h2 { color: #ffd700; font-size: 28px; margin-bottom: 25px; }
+        .register-box input {
+            width: 100%; padding: 12px 16px; background: #0a0a0a; border: 1px solid #333;
+            border-radius: 8px; color: #fff; font-size: 15px; margin-bottom: 15px; outline: none;
+        }
+        .register-box input:focus { border-color: #ffd700; }
+        .register-box .btn-register {
+            width: 100%; padding: 12px; background: #ffd700; border: none; border-radius: 8px;
+            font-weight: 700; font-size: 16px; color: #0b0b0b; cursor: pointer; transition: 0.2s;
+        }
+        .register-box .btn-register:hover { transform: scale(1.02); }
+        .register-box .close-register {
+            background: none; border: none; color: #888; font-size: 28px; cursor: pointer;
+            position: absolute; top: 15px; right: 15px;
+        }
+        .register-box { position: relative; }
+
+        .toast { 
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
+            background: #1a1a1a; padding: 10px 24px; border-radius: 10px; border: 1px solid #ffd70044;
+            color: #fff; font-weight: 600; opacity: 0; transition: 0.3s; pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 820px) {
+            .main-layout { flex-direction: column; }
+            .live-sidebar {
+                width: 100%; max-height: 300px; position: static; margin-top: 20px;
+            }
+        }
+        @media (max-width: 640px) {
+            .slot-item { flex: 0 0 90px; height: 70px; }
+            .slot-item img { width: 60px; height: 35px; }
+            .open-case-layout .open-header { flex-direction: column; gap: 10px; align-items: flex-start; }
+            .drop-list-container { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <div class="logo">SKIN<span>ARENA</span></div>
+            <nav>
+                <a class="active" onclick="showPage('cases')">Кейсы</a>
+                <a onclick="showPage('upgrade')">Апгрейд</a>
+                <a onclick="showPage('inventory')">Инвентарь</a>
+                <span class="balance-display" id="headerBalance">0 ₽</span>
+                <a class="auth-btn" id="authButton" onclick="openRegisterPage()">Регистрация</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-layout">
+        <!-- ОСНОВНОЙ КОНТЕНТ (СПРАВА) -->
+        <div class="main-content">
+            <!-- Страница Кейсы (Главная) -->
+            <div class="page active" id="page-cases">
+                <h1 style="text-align:center; margin-bottom: 25px;">Кейсы</h1>
+                <div class="cases-grid" id="casesGrid"></div>
+            </div>
+
+            <!-- Страница Апгрейд -->
+            <div class="page" id="page-upgrade">
+                <h1 style="text-align:center; margin-bottom: 20px;">Апгрейд скинов</h1>
+                <p class="page-subtitle" style="text-align:center; color:#888; margin-bottom:20px;">Выбери скины из инвентаря, рискни и получи дорогой скин!</p>
+
+                <div class="upgrade-wrapper">
+                    <!-- Панель 1: Инвентарь -->
+                    <div class="upgrade-panel">
+                        <h3>Твой инвентарь</h3>
+                        <div class="sub">Кликни, чтобы выбрать (до 6 шт)</div>
+                        <div class="upgrade-inventory" id="upgradeInventoryContainer"></div>
+                    </div>
+
+                    <!-- Панель 2: Колесо и кнопка -->
+                    <div class="upgrade-panel">
+                        <h3>Колесо удачи</h3>
+                        <div class="multipliers" id="multipliersContainer">
+                            <button class="multiplier-btn active" data-chance="30">30% (x2)</button>
+                            <button class="multiplier-btn" data-chance="50">50% (x5)</button>
+                            <button class="multiplier-btn" data-chance="80">80% (x2)</button>
+                        </div>
+                        <div class="wheel-area">
+                            <div class="wheel-container">
+                                <canvas id="upgradeWheelCanvas" width="200" height="200"></canvas>
+                                <div class="wheel-arrow-up">
+                                    <svg viewBox="0 0 40 40">
+                                        <polygon points="20,2 6,34 34,34" fill="#ffd700" stroke="#ff8c00" stroke-width="1.5"/>
+                                        <circle cx="20" cy="18" r="8" fill="#0b0b0b" stroke="#ffd700" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-upgrade-action" id="upgradeActionBtn">Крутить колесо</button>
+                        <div class="upgrade-result-box" id="upgradeResult">Выбери скины и цель</div>
+                    </div>
+
+                    <!-- Панель 3: Желаемый результат -->
+                    <div class="upgrade-panel">
+                        <h3>Желаемый скин</h3>
+                        <div class="sub">Нажми на скин, который хочешь получить</div>
+                        <div class="upgrade-targets" id="upgradeTargetsContainer"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Страница Инвентарь -->
+            <div class="page" id="page-inventory">
+                <h1 style="text-align:center; margin-bottom: 20px;">Инвентарь</h1>
+                <div class="inventory-grid" id="inventoryGrid">
+                    <div style="text-align:center; color:#888; grid-column: 1/-1;">У вас пока нет скинов</div>
+                </div>
+            </div>
+
+            <!-- Страница Открытия Кейса -->
+            <div class="page" id="page-caseopen">
+                <div class="open-case-layout">
+                    <div class="open-header">
+                        <h2 id="overlayTitle">КЕЙС</h2>
+                        <button class="back-from-open" onclick="showPage('cases')">✕ ЗАКРЫТЬ</button>
+                    </div>
+                    <img class="open-page-img" id="overlayImg" src="">
+                    <div class="slot-container" id="slotContainer">
+                        <div class="slot-track" id="slotTrack"></div>
+                        <div class="slot-pointer"></div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-action btn-open-normal" id="btnOpen" onclick="startSpin()">ОТКРЫТЬ</button>
+                    </div>
+                    <div class="result-area" id="resultArea">
+                        <div class="r-sub">Предмет получен</div>
+                        <div class="r-name" id="resultName">-</div>
+                        <div class="r-price" id="resultPrice">0 ₽</div>
+                        <div class="result-buttons">
+                            <button class="btn-sell" onclick="sellSkin()">ПРОДАТЬ</button>
+                            <button class="btn-keep" onclick="keepSkin()">В ИНВЕНТАРЬ</button>
+                        </div>
+                    </div>
+                    <div class="drop-list-title">ВОЗМОЖНЫЙ ДРОП (от дорогих к дешевым):</div>
+                    <div class="drop-list-container" id="dropListContainer"></div>
+                </div>
+            </div>
+
+            <!-- Страница Регистрации -->
+            <div class="page" id="page-register">
+                <div class="register-wrapper">
+                    <div class="register-box">
+                        <h2>Регистрация</h2>
+                        <input type="text" id="regNick" placeholder="Придумайте ник" maxlength="15">
+                        <input type="password" id="regPass" placeholder="Придумайте пароль">
+                        <button class="btn-register" onclick="registerUser()">Зарегистрироваться</button>
+                        <div style="margin-top: 12px; font-size: 13px; color: #666;">После регистрации начисляется 100 ₽</div>
+                        <button class="close-register" onclick="showPage('cases')" style="position: static; margin-top: 15px; width: 100%; background: #222; color: #aaa; border-radius: 6px; padding: 8px;">Отмена</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ФЕЙК-ЛЕНТА LIVE DROP (СЛЕВА) -->
+        <aside class="live-sidebar">
+            <div class="live-sidebar-title">
+                <span></span> LIVE DROP
+            </div>
+            <div class="live-feed" id="liveFeed"></div>
+        </aside>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ========== ЗВУК ==========
+        let audioCtx = null;
+
+        function playTone(freq, dur, type='sine', vol=0.05) {
+            try {
+                if(!audioCtx) audioCtx = new AudioContext();
+                const o = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                o.type = type; o.frequency.value = freq;
+                g.gain.setValueAtTime(vol, audioCtx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+                o.connect(g); g.connect(audioCtx.destination);
+                o.start(); o.stop(audioCtx.currentTime + dur);
+            } catch(e){}
+        }
+
+        function playMetalClick() {
+            try {
+                if(!audioCtx) audioCtx = new AudioContext();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'square';
+                osc.frequency.value = 300;
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.12);
+            } catch(e){}
+        }
+
+        function playResultSound(quality) {
+            try {
+                if(!audioCtx) audioCtx = new AudioContext();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                if(quality === 'legendary' || quality === 'mythical' || quality === 'gold') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(1200, audioCtx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+                } else {
+                    osc.type = 'sawtooth';
+                    osc.frequency.value = 200;
+                    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+                }
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+            } catch(e){}
+        }
+
+        // ========== ДАННЫЕ ==========
+        const allSkins = [
+            { name: 'Karambit Fade', price: 3800, quality: 'gold' },
+            { name: 'Dragon Lore', price: 4500, quality: 'legendary' },
+            { name: 'Fire Serpent', price: 1800, quality: 'legendary' },
+            { name: 'Moto Gloves Fade', price: 2100, quality: 'gold' },
+            { name: 'Printstream', price: 160, quality: 'mythical' },
+            { name: 'Chromatic', price: 140, quality: 'mythical' },
+            { name: 'Neo-Noir', price: 120, quality: 'mythical' },
+            { name: 'Bloodsport', price: 110, quality: 'mythical' },
+            { name: 'Cortex', price: 90, quality: 'mythical' },
+            { name: 'Kill Confirmed', price: 55, quality: 'rare' },
+            { name: 'Electric Hive', price: 45, quality: 'rare' },
+            { name: 'Conspiracy', price: 40, quality: 'rare' },
+            { name: 'Guardian', price: 38, quality: 'rare' },
+            { name: 'Redline', price: 35, quality: 'rare' },
+            { name: 'Amber', price: 14, quality: 'common' },
+            { name: 'Green Jelly', price: 12, quality: 'common' },
+            { name: 'Silver', price: 10, quality: 'common' },
+            { name: 'Copper', price: 8, quality: 'common' },
+            { name: 'Jungle', price: 6, quality: 'common' },
+        ];
+
+        const casesList = [
+            {
+                id: 'desert', name: 'Пустынный', image: 'desert.png', price: 15,
+                drops: [ allSkins[0], allSkins[1], allSkins[2], allSkins[3], allSkins[4], allSkins[5], allSkins[6], allSkins[7], allSkins[8], allSkins[9], allSkins[10], allSkins[11], allSkins[14], allSkins[15], allSkins[16] ]
+            },
+            {
+                id: 'hunter', name: 'Охотник', image: 'hunter.png', price: 59,
+                drops: [ allSkins[0], allSkins[1], allSkins[2], allSkins[3], allSkins[4], allSkins[5], allSkins[6], allSkins[7], allSkins[8], allSkins[11], allSkins[12], allSkins[13], allSkins[14], allSkins[17], allSkins[18] ]
+            },
+            {
+                id: 'vortex', name: 'Закрученный', image: 'vortex.png', price: 499,
+                drops: [ allSkins[0], allSkins[1], allSkins[2], allSkins[3], allSkins[4], allSkins[5], allSkins[6], allSkins[7], allSkins[8], allSkins[9], allSkins[10], allSkins[11], allSkins[12], allSkins[15], allSkins[16], allSkins[17], allSkins[18] ]
+            }
+        ];
+
+        let userBalance = 0;
+        let isOpening = false;
+        let currentCase = null;
+        let lastResult = null;
+        let inventory = [];
+        let isLoggedIn = false;
+        let userNick = '';
+
+        // ========== ФЕЙК-ЛЕНТА (LIVE DROP) ==========
+        function generateFakeName() {
+            const prefixes = ['xX_', 'Pro_', 'Shadow_', 'Night_', 'Ghost_', 'Sniper_', 'Cyber_', 'Blade_', 'Star_', 'Dragon_'];
+            const suffixes = ['_Xx', '_Pro', '_OP', '_GG', '_King', '_Lord', '_MLG', '_One', '_God', '_Rush'];
+            return prefixes[Math.floor(Math.random() * prefixes.length)] + 
+                   (Math.random().toString(36).substring(2, 6)) + 
+                   suffixes[Math.floor(Math.random() * suffixes.length)];
+        }
+
+        function renderLiveFeed() {
+            const container = document.getElementById('liveFeed');
+            container.innerHTML = '';
+            let items = [];
+            for(let i=0; i<40; i++) {
+                const skin = allSkins[Math.floor(Math.random() * allSkins.length)];
+                items.push({
+                    name: skin.name,
+                    price: skin.price,
+                    quality: skin.quality,
+                    user: generateFakeName()
+                });
+            }
+            items.forEach(s => {
+                const div = document.createElement('div');
+                div.className = `live-item live-${s.quality}`;
+                let fileName = s.name.replace(/ /g, '_').replace(/★/g, '').replace(/\|/g, '').trim() + '.png';
+                div.innerHTML = `
+                    <img src="skins/${fileName}" onerror="this.src='https://steamcdn-a.akamaihd.net/apps/730/icons/default/85ae1a1767531ad79aa7fdcfa63e646c7ed07bbc.png'">
+                    <div class="l-info">
+                        <span class="l-user">${s.user}</span>
+                        <span class="l-name">${s.name}</span>
+                        <span class="l-price">${s.price} ₽</span>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // ========== ОБНОВЛЕНИЕ БАЛАНСА И ИНТЕРФЕЙСА ==========
+        function updateBalanceUI() {
+            document.getElementById('headerBalance').innerText = userBalance + ' ₽';
+        }
+
+        function updateAuthUI() {
+            const authBtn = document.getElementById('authButton');
+            if(isLoggedIn) {
+                const initial = userNick.charAt(0).toUpperCase();
+                authBtn.className = 'user-avatar';
+                authBtn.innerText = initial;
+                authBtn.onclick = function() { showToast('Вы вошли как ' + userNick); };
+            } else {
+                authBtn.className = 'auth-btn';
+                authBtn.innerText = 'Регистрация';
+                authBtn.onclick = function() { openRegisterPage(); };
+            }
+        }
+
+        // ========== СТРАНИЦЫ ==========
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+            document.getElementById('page-' + page).classList.add('active');
+            document.querySelectorAll('nav a').forEach(el => el.classList.remove('active'));
+            const map = { cases: 'Кейсы', upgrade: 'Апгрейд', inventory: 'Инвентарь' };
+            document.querySelectorAll('nav a').forEach(el => {
+                if(el.textContent.trim() === map[page]) el.classList.add('active');
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ========== РЕГИСТРАЦИЯ ==========
+        function openRegisterPage() {
+            if(isLoggedIn) { showToast('Вы уже зарегистрированы'); return; }
+            showPage('register');
+        }
+
+        function registerUser() {
+            const nick = document.getElementById('regNick').value.trim();
+            const pass = document.getElementById('regPass').value.trim();
+            if(!nick || !pass) { showToast('Заполните все поля'); return; }
+            if(nick.length < 3) { showToast('Ник должен быть от 3 символов'); return; }
+
+            isLoggedIn = true;
+            userNick = nick;
+            userBalance = 100;
+            
+            updateBalanceUI();
+            updateAuthUI();
+            showPage('cases');
+            showToast('Добро пожаловать, ' + nick + '! Начислено 100 ₽');
+            
+            document.getElementById('regNick').value = '';
+            document.getElementById('regPass').value = '';
+        }
+
+        // ========== КЕЙСЫ (ГЛАВНАЯ) ==========
+        function renderCases() {
+            const grid = document.getElementById('casesGrid');
+            grid.innerHTML = '';
+            casesList.forEach(c => {
+                const div = document.createElement('div');
+                div.className = 'case-card';
+                div.innerHTML = `<img class="case-img" src="${c.image}" onerror="this.src='https://i.imgur.com/QkqZ8JN.png'"><h3>${c.name}</h3><div class="price">${c.price} ₽</div>`;
+                div.onclick = () => openOpenPage(c.id);
+                grid.appendChild(div);
+            });
+        }
+
+        // ========== ОТКРЫТИЕ ВКЛАДКИ КЕЙСА ==========
+        function openOpenPage(id) {
+            currentCase = casesList.find(c => c.id === id);
+            if(!currentCase) return;
+
+            document.getElementById('overlayTitle').innerText = currentCase.name;
+            document.getElementById('overlayImg').src = currentCase.image;
+            document.getElementById('overlayImg').onerror = function() { this.src='https://i.imgur.com/QkqZ8JN.png'; };
+            
+            document.getElementById('btnOpen').disabled = false;
+            document.getElementById('resultArea').classList.remove('show');
+            document.getElementById('slotTrack').innerHTML = '';
+            lastResult = null;
+            isOpening = false;
+
+            const list = document.getElementById('dropListContainer');
+            list.innerHTML = '';
+            const sortedDrops = [...currentCase.drops].sort((a, b) => b.price - a.price);
+            sortedDrops.forEach(s => {
+                const card = document.createElement('div');
+                let rarityClass = `rarity-${s.quality}`;
+                card.className = `drop-item-card ${rarityClass}`;
+                let fileName = s.name.replace(/ /g, '_').replace(/★/g, '').replace(/\|/g, '').trim() + '.png';
+                const imgUrl = 'skins/' + fileName;
+                card.innerHTML = `
+                    <div class="card-img-wrap">
+                        <img src="${imgUrl}" onerror="this.src='https://steamcdn-a.akamaihd.net/apps/730/icons/default/85ae1a1767531ad79aa7fdcfa63e646c7ed07bbc.png'" alt="${s.name}">
+                    </div>
+                    <div class="card-name">${s.name}</div>
+                    <div class="card-price">${s.price} ₽</div>
+                    <div class="card-rarity">${s.quality.toUpperCase()}</div>
+                `;
+                list.appendChild(card);
+            });
+
+            showPage('caseopen');
+        }
+
+        // ========== МЕХАНИКА ОТКРЫТИЯ КЕЙСА ==========
+        function getResult() {
+            let pool = [];
+            currentCase.drops.forEach(s => {
+                let weight = 0;
+                if(s.quality === 'common') weight = 200;
+                else if(s.quality === 'rare') weight = 50;
+                else if(s.quality === 'mythical') weight = 15;
+                else if(s.quality === 'legendary' || s.quality === 'gold') weight = 1;
+                for(let i=0; i<weight; i++) pool.push(s);
+            });
+            let result = pool[Math.floor(Math.random() * pool.length)];
+            if(result.price > 500 && Math.random() > 0.005) {
+                let cheap = currentCase.drops.filter(s => s.price < 40);
+                if(cheap.length > 0) result = cheap[Math.floor(Math.random() * cheap.length)];
+            }
+            return result;
+        }
+
+        function applyBlurStyles(items, focusIdx) {
+            const track = document.getElementById('slotTrack');
+            const els = track.querySelectorAll('.slot-item');
+
+            els.forEach((el, idx) => {
+                el.classList.remove('blur-left', 'blur-right');
+                const skin = items[idx];
+                if(skin) {
+                    let rClass = `rarity-${skin.quality}`;
+                    el.className = `slot-item ${rClass}`;
+                    const img = el.querySelector('img');
+                    if(img) {
+                        let fileName = skin.name.replace(/ /g, '_').replace(/★/g, '').replace(/\|/g, '').trim() + '.png';
+                        img.src = 'skins/' + fileName;
+                        img.onerror = function() { this.src='https://steamcdn-a.akamaihd.net/apps/730/icons/default/85ae1a1767531ad79aa7fdcfa63e646c7ed07bbc.png'; };
+                    }
+                }
+                if(idx < focusIdx - 1) el.classList.add('blur-left');
+                if(idx > focusIdx + 1) el.classList.add('blur-right');
+            });
+        }
+
+        function startSpin() {
+            if(!isLoggedIn) {
+                showToast("Чтобы открывать кейсы, нужно зарегистрироваться!");
+                return;
+            }
+            if(isOpening || userBalance < currentCase.price) {
+                if(userBalance < currentCase.price) showToast("Недостаточно средств!");
+                return;
+            }
+
+            userBalance -= currentCase.price;
+            updateBalanceUI();
+            isOpening = true;
+            document.getElementById('btnOpen').disabled = true;
+            document.getElementById('resultArea').classList.remove('show');
+
+            lastResult = getResult();
+
+            let visualItems = [];
+            for(let i=0; i<30; i++) {
+                visualItems.push(currentCase.drops[Math.floor(Math.random() * currentCase.drops.length)]);
+            }
+            const insertIdx = 14 + Math.floor(Math.random() * 4);
+            visualItems[insertIdx] = lastResult;
+
+            const track = document.getElementById('slotTrack');
+            track.innerHTML = '';
+            visualItems.forEach(s => {
+                const div = document.createElement('div');
+                let rClass = `rarity-${s.quality}`;
+                div.className = `slot-item ${rClass}`;
+                let fileName = s.name.replace(/ /g, '_').replace(/★/g, '').replace(/\|/g, '').trim() + '.png';
+                div.innerHTML = `
+                    <div class="slot-content">
+                        <img src="skins/${fileName}" onerror="this.src='https://steamcdn-a.akamaihd.net/apps/730/icons/default/85ae1a1767531ad79aa7fdcfa63e646c7ed07bbc.png'">
+                        <div class="s-name">${s.name}</div>
+                        <div class="s-quality">${s.quality}</div>
+                    </div>
+                `;
+                track.appendChild(div);
+            });
+
+            const width = 114;
+            const containerWidth = track.parentElement.offsetWidth || 700;
+            const randomOffset = (Math.random() - 0.5) * 60; 
+            const target = (insertIdx * width) - (containerWidth / 2) + (width / 2) + randomOffset;
+            
+            let current = 0;
+            const duration = 5800;
+            const startTime = performance.now();
+
+            let lastTickTime = 0;
+
+            function animate(time) {
+                const elapsed = time - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 5);
+                const offset = current + (target - current) * ease;
+                track.style.transform = `translateX(-${offset}px)`;
+
+                const approxIdx = Math.round((offset + (containerWidth/2) - (width/2)) / width);
+                if(approxIdx >= 0 && approxIdx < visualItems.length) {
+                    applyBlurStyles(visualItems, approxIdx);
+                }
+
+                const currentPos = Math.abs(offset);
+                if (progress < 0.95 && currentPos - lastTickTime > 35) {
+                    try {
+                        if(!audioCtx) audioCtx = new AudioContext();
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.value = 120 + Math.random() * 80;
+                        gain.gain.setValueAtTime(0.04 - (progress * 0.03), audioCtx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+                        osc.connect(gain); gain.connect(audioCtx.destination);
+                        osc.start(); osc.stop(audioCtx.currentTime + 0.04);
+                    } catch(e){}
+                    lastTickTime = currentPos;
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    applyBlurStyles(visualItems, insertIdx);
+                    playMetalClick();
+
+                    setTimeout(() => {
+                        const els = track.querySelectorAll('.slot-item');
+                        els.forEach((el, idx) => {
+                            if(idx === insertIdx) {
+                                el.classList.add('focused');
+                            }
+                        });
+
+                        document.getElementById('resultName').innerText = lastResult.name;
+                        document.getElementById('resultPrice').innerText = lastResult.price + ' ₽';
+                        document.getElementById('resultArea').classList.add('show');
+                        playResultSound(lastResult.quality);
+                        isOpening = false;
+                        document.getElementById('btnOpen').disabled = false;
+                    }, 400);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        // ========== ПРОДАЖА И ИНВЕНТАРЬ ==========
+        function sellSkin() {
+            if(!lastResult) return;
+            userBalance += lastResult.price;
+            updateBalanceUI();
+            document.getElementById('resultArea').classList.remove('show');
+            showToast(`Продано за ${lastResult.price} ₽`);
+            lastResult = null;
+            updateInventoryUI();
+        }
+
+        function keepSkin() {
+            if(!lastResult) return;
+            inventory.push(lastResult);
+            document.getElementById('resultArea').classList.remove('show');
+            showToast(`Скин сохранён в инвентаре`);
+            lastResult = null;
+            updateInventoryUI();
+        }
+
+        function updateInventoryUI() {
+            const grid = document.getElementById('inventoryGrid');
+            grid.innerHTML = '';
+            if(inventory.length === 0) {
+                grid.innerHTML = `<div style="text-align:center; color:#888; grid-column: 1/-1;">У вас пока нет скинов</div>`;
+                return;
+            }
+            inventory.forEach(s => {
+                const card = document.createElement('div');
+                card.className = 'inv-card';
+                let fileName = s.name.replace(/ /g, '_').replace(/★/g, '').replace(/\|/g, '').trim() + '.png';
+                card.innerHTML = `
+                    <img src="skins/${fileName}" onerror="this.src='https://steamcdn-a.akamaihd.net/apps/730/icons/default/85ae1a1767531ad79aa7fdcfa63e646c7ed07bbc.png'">
+                    <div class="i-name">${s.name}</div>
+                    <div class="i-price">${s.price} ₽</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ========== АПГРЕЙД С КОЛЕСОМ (ЖИДКОСТЬ) ==========
+        let upgradeSelected = [];
+        let upgradeTargetIndex = 0;
+        let isUpgrading = false;
+        let currentChance = 30; // По умолчанию 30%
+
+        // Кнопки множителя
+        document.querySelectorAll('.multiplier-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.multiplier-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentChance = parseFloat(this.dataset.chance);
+                drawUpgradeWheel(currentChance);
+            });
+        });
+
+        function renderUpgradeInventory() {
+            const container = document.getElementById('upgradeInventoryContainer');
+            container.innerHTML = '';
+            if(inventory.length === 0) {
+                container.innerHTML = '<div style="color:#666; text-align:center; width:100%; padding:20px;">Инвентарь пуст</div>';
+                return;
+            }
+            inventory.forEach((s, idx) => {
+                const div = document.createElement('div');
+                div.className = 'inv-item' + (upgradeSelected.includes(idx) ? ' selected' : '');
+                let fileName = s.name.replace(/ /g, '_').replace(/★/g, '').replace(/\|/g, '').trim() + '.png';
+                div.innerHTML = `
+                    <img src="skins/${fileName}" onerror="this.src='https://steamcdn-a.akamaihd.net/apps/730/icons/default/85ae1a1767531ad79aa7fdcfa63e646c7ed07bbc.png'">
+                    <div class="inv-name">${s.name}</div>
+                    <div class="inv-quality" style="color:${s.quality === 'gold' ? '#ffd700' : s.quality === 'legendary' ? '#eb4b4b' : s.quality === 'mythical' ? '#8847ff' : s.quality === 'rare' ? '#4b69ff' : '#8f98a0'}">${s.quality.toUpperCase()}</div>
+                `;
+                div.addEventListener('click', () => {
+                    const pos = upgradeSelected.indexOf(idx);
+                    if(pos !== -1) {
+                        upgradeSelected.splice(pos, 1);
+                    } else {
+                        if(upgradeSelected.length < 6) {
+                            upgradeSelected.push(idx);
+                        } else {
+                            showToast('Максимум 6 предметов');
+                            return;
+                        }
+                    }
+                    renderUpgradeInventory();
+                });
+                container.appendChild(div);
+            });
+        }
+
+        function renderUpgradeTargets() {
+            const container = document.getElementById('upgradeTargetsContainer');
+            container.innerHTML = '';
+            allSkins.forEach((s, idx) => {
+                const div = document.createElement('div');
+                div.className = 'target-item' + (idx === upgradeTargetIndex ? ' selected' : '');
+                let fileName = s.name.replace(/ /g, '_').replace(/★/g, '').replace(/\|/g, '').trim() + '.png';
+                div.innerHTML = `
+                    <img src="skins/${fileName}" onerror="this.src='https://steamcdn-a.akamaihd.net/apps/730/icons/default/85ae1a1767531ad79aa7fdcfa63e646c7ed07bbc.png'">
+                    <div class="target-name">${s.name}</div>
+                `;
+                div.addEventListener('click', () => {
+                    upgradeTargetIndex = idx;
+                    renderUpgradeTargets();
+                });
+                container.appendChild(div);
+            });
+        }
+
+        // Рисуем колесо с жидкостью (заполнение по проценту)
+        function drawUpgradeWheel(chance = currentChance) {
+            const canvas = document.getElementById('upgradeWheelCanvas');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const cx = w/2, cy = h/2;
+            const r = Math.min(cx, cy) - 10;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Желтая жидкость (от 12 часов по часовой стрелке)
+            const startAngle = -Math.PI / 2;
+            const endAngle = startAngle + (chance / 100) * Math.PI * 2;
+
+            // Рисуем жидкость (заполнение)
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, r, startAngle, endAngle);
+            ctx.closePath();
+            ctx.fillStyle = '#ffd700';
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            // Рисуем пустую часть (темный фон)
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, r, endAngle, startAngle);
+            ctx.closePath();
+            ctx.fillStyle = '#0f0f0f';
+            ctx.fill();
+
+            // Обводка
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Текст процента по центру
+            ctx.fillStyle = '#aaa';
+            ctx.font = 'bold 14px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(Math.round(chance) + '%', cx, cy);
+        }
+
+        document.getElementById('upgradeActionBtn').addEventListener('click', function() {
+            if(isUpgrading) return;
+            if(!isLoggedIn) { showToast("Зарегистрируйтесь!"); return; }
+            if(upgradeSelected.length === 0) { showToast("Выберите скины из инвентаря!"); return; }
+
+            const target = allSkins[upgradeTargetIndex];
+            if(!target) return;
+
+            if(target.quality === 'legendary' || target.quality === 'gold') {
+                showToast("Нельзя апгрейднуть до легендарных/золотых скинов!");
+                return;
+            }
+
+            isUpgrading = true;
+            const btn = this;
+            btn.disabled = true;
+            btn.textContent = 'Крутится...';
+
+            const resultBox = document.getElementById('upgradeResult');
+            resultBox.innerHTML = '⏳ Колесо крутится...';
+            resultBox.className = 'upgrade-result-box';
+
+            // Анимация вращения стрелки (по часовой стрелке, 3-4 оборота)
+            let currentAngle = 0;
+            const totalRotation = 1080 + Math.random() * 360; // 3-4 оборота
+            const duration = 2000;
+            const startTime = performance.now();
+
+            function animateWheel(time) {
+                const elapsed = time - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 3);
+                const angle = currentAngle + (totalRotation - currentAngle) * ease;
+                
+                document.getElementById('upgradeWheelCanvas').style.transform = `rotate(${angle}deg)`;
+
+                if(progress < 1) {
+                    requestAnimationFrame(animateWheel);
+                } else {
+                    // Проверяем результат: остановка на 0 градусов (12 часов)
+                    const normalizedAngle = angle % 360;
+                    // Если угол от -45 до +45 от 0 градусов (12 часов), то считаем попаданием в жидкость
+                    const isInLiquid = (normalizedAngle >= 315 || normalizedAngle <= 45);
+                    
+                    // Случайная удача, основанная на шансе, плюс проверка угла для реализма
+                    const roll = Math.random() * 100;
+                    const success = roll < currentChance;
+
+                    // Задержка перед результатом для драмы
+                    setTimeout(() => {
+                        if(success) {
+                            const selectedSkins = upgradeSelected.map(idx => inventory[idx]);
+                            const oldNames = selectedSkins.map(s => s.name).join(', ');
+                            
+                            upgradeSelected.sort((a,b) => b-a).forEach(idx => inventory.splice(idx, 1));
+                            upgradeSelected = [];
+
+                            // Базовая стоимость нового скина
+                            const newPrice = Math.round(target.price * 2); 
+                            const newSkin = {
+                                name: target.name + ' (★)',
+                                price: newPrice,
+                                quality: target.quality
+                            };
+                            inventory.push(newSkin);
+
+                            resultBox.innerHTML = `🔥 <span style="color:#4ade80;">ПОБЕДА!</span><br>${oldNames} → <span class="highlight">${newSkin.name}</span> (${newPrice} ₽)`;
+                            resultBox.className = 'upgrade-result-box win';
+                            showToast(`Апгрейд успешен! Получен ${newSkin.name}`);
+                            playResultSound('mythical');
+                        } else {
+                            const selectedSkins = upgradeSelected.map(idx => inventory[idx]);
+                            const oldNames = selectedSkins.map(s => s.name).join(', ');
+                            
+                            upgradeSelected.sort((a,b) => b-a).forEach(idx => inventory.splice(idx, 1));
+                            upgradeSelected = [];
+
+                            resultBox.innerHTML = `💔 <span style="color:#f87171;">ПОРАЖЕНИЕ</span><br>${oldNames} сгорели...`;
+                            resultBox.className = 'upgrade-result-box lose';
+                            showToast('Апгрейд провален! Предметы сгорели.');
+                            playResultSound('common');
+                        }
+
+                        renderUpgradeInventory();
+                        updateInventoryUI();
+                        isUpgrading = false;
+                        btn.disabled = false;
+                        btn.textContent = 'Крутить колесо';
+                    }, 500);
+                }
+            }
+            requestAnimationFrame(animateWheel);
+        });
+
+        // ========== TOAST ==========
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2000);
+        }
+
+        // ========== ЗАПУСК ==========
+        renderCases();
+        renderLiveFeed();
+        updateInventoryUI();
+        updateBalanceUI();
+        updateAuthUI();
+        renderUpgradeInventory();
+        renderUpgradeTargets();
+        drawUpgradeWheel(currentChance);
+        
+        document.querySelectorAll('nav a:not([onclick])').forEach(el => {
+            el.addEventListener('click', function() {
+                const map = { 'Кейсы': 'cases', 'Апгрейд': 'upgrade', 'Инвентарь': 'inventory' };
+                const page = map[this.textContent.trim()];
+                if (page) showPage(page);
+            });
+        });
+    </script>
+</body>
+</html>
